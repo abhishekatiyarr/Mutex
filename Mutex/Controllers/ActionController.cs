@@ -77,6 +77,7 @@ namespace Mutex.Controllers
 
 
         [HttpGet]
+        [setSession]
         public async Task<IActionResult> ViewAllEmployee()
         {
             var employees = await _repo.GetEmployees();
@@ -85,11 +86,14 @@ namespace Mutex.Controllers
 
 
         [HttpGet]
+        [setSession]
         public IActionResult AddEmployee()
         {
             return View();
         }
         [HttpPost]
+        [setSession]
+
         public async Task<IActionResult> AddEmployee(Mutex.Models.Employee newEmployee)
         {
             if (ModelState.IsValid)
@@ -117,6 +121,7 @@ namespace Mutex.Controllers
 
 
         [HttpGet]
+        [setSession]
         public async Task<IActionResult> ViewEmployeeDetails(int id)
         {
             var employee = await _repo.GetDetails(id);
@@ -124,6 +129,7 @@ namespace Mutex.Controllers
         }
 
         [HttpGet]
+        [setSession]
         public IActionResult Logout()
         {
             HttpContext.Session.Clear();

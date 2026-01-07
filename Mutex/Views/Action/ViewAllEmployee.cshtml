@@ -1,0 +1,59 @@
+﻿@model IEnumerable<DAL.Models.Employee>
+
+@{
+    ViewData["Title"] = "ViewAllEmployee";
+}
+
+<h1>ViewAllEmployee</h1>
+
+<p>
+    <a asp-action="AddEmployee">Create New</a>
+</p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.EmpName)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.EmpDept)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.worklocation)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Address)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Project)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.EmpName)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.EmpDept)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.worklocation)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Address)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Project)
+            </td>
+            <td>
+              
+                <a asp-action="ViewEmployeeDetails" asp-route-id="@item.ID">Details</a>
+                
+            </td>
+        </tr>
+}
+    </tbody>
+</table>
